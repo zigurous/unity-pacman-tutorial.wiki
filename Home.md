@@ -8,7 +8,7 @@
 
 - [The ghosts are running into the wall instead of turning](#the-ghosts-are-running-into-the-wall-instead-of-turning)
 - [The pellets are not disappearing when eaten](#the-pellets-are-not-disappearing-when-eaten)
-- [How do I install the '2D Tilemap Extras' package?](#)
+- [How do I install the '2D Tilemap Extras' package?](#how-do-i-install-the-2d-tilemap-extras-package)
 
 ---
 
