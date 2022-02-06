@@ -28,6 +28,8 @@ This problem is usually caused if you have assigned a sprite to the pellet tile 
 
 ### How do I install the '2D Tilemap Extras' package?
 
+Documentation: https://docs.unity3d.com/Packages/com.unity.2d.tilemap.extras@2.0/manual/index.html
+
 Editor method:
 
 1. Navigate to the menu `Edit > Project Settings`, then select the `Package Manager` settings.
