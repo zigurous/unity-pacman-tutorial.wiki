@@ -8,6 +8,7 @@
 
 - [The ghosts are running into the wall instead of turning](#the-ghosts-are-running-into-the-wall-instead-of-turning)
 - [The pellets are not disappearing when eaten](#the-pellets-are-not-disappearing-when-eaten)
+- [How do I add scoring and lives?](#how-do-i-add-scoring-and-lives)
 - [How do I install the '2D Tilemap Extras' package?](#how-do-i-install-the-2d-tilemap-extras-package)
 
 ---
@@ -23,6 +24,12 @@ One of the easiest ways to cause this problem is by turning off the "Nodes" game
 ### The pellets are not disappearing when eaten
 
 This problem is usually caused if you have assigned a sprite to the pellet tile asset(s). We assign the sprite to the `SpriteRenderer` component on the pellet prefabs but not to the pellet tiles themselves. The prefabs are assigned to the tiles, and a copy of that object is spawned for each pellet tile on the map. Once these objects are spawned, they handle rendering the pellet and our scripts will disable the object once eaten. The script is unable to update the tilemap so if we assign a sprite to the tile asset, then it will show up permanently on the board.
+
+---
+
+### How do I add scoring and lives?
+
+I did not cover this in my tutorial video because the video was already so long, but I did include the implementation for scoring and lives in the full project source code: https://github.com/zigurous/unity-pacman-tutorial. Most of the code for this is handled in the `GameManager.cs` script, if you want to take a look at how I handled it.
 
 ---
 
