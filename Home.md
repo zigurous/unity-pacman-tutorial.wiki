@@ -29,7 +29,7 @@ This problem is usually caused if you have assigned a sprite to the pellet tile 
 
 ### How do I add scoring and lives?
 
-I did not cover this in my tutorial video because the video was already so long, but I did include the implementation for scoring and lives in the full project source code: https://github.com/zigurous/unity-pacman-tutorial. Most of the code for this is handled in the `GameManager.cs` script, if you want to take a look at how I handled it.
+I did not cover this in my tutorial video because the video was already so long, but I did include the implementation for scoring and lives in the full project source code: https://github.com/zigurous/unity-pacman-tutorial. Most of the code for this is handled in the `GameManager.cs` script, if you want to take a look at how I handled it. You can also download the full project and open it in Unity.
 
 ---
 
