@@ -23,7 +23,9 @@ One of the easiest ways to cause this problem is by turning off the "Nodes" game
 
 ### The pellets are not disappearing when eaten
 
-This problem is usually caused if you have assigned a sprite to the pellet tile asset(s). We assign the sprite to the `SpriteRenderer` component on the pellet prefabs but not to the pellet tiles themselves. The prefabs are assigned to the tiles, and a copy of that object is spawned for each pellet tile on the map. Once these objects are spawned, they handle rendering the pellet and our scripts will disable the object once eaten. The script is unable to update the tilemap so if we assign a sprite to the tile asset, then it will show up permanently on the board.
+This problem is usually caused if you have assigned a sprite to the pellet tile asset(s). We assign the sprite to the `SpriteRenderer` component on the pellet prefabs but not to the pellet tiles themselves. Since a copy of the pellet prefab is instantiated for each tile, we let that object handle the rendering instead of the tilemap. If we assign a sprite to the tile asset, then it will show up permanently on the board since the code only disables the game object rather than changing the tilemap.
+
+It's also possible that you added the pellets to the wrong tilemap. In the tile palette editor, there's a dropdown for `Active Tilemap` where you can select which tilemap you want to draw your tiles on. Make sure to choose the correct tilemap before drawing your pellet tiles. You can even disable the `Tilemap Renderer` component for your pellets tilemap to ensure no rendering is being handled by the tilemap.
 
 ---
 
