@@ -58,6 +58,6 @@ Manual method:
 
 ### Error: NullReferenceException
 
-This is a very common error in Unity and is caused for many reasons. Most of time it's caused because you may have simply forgotten to assign a reference to something in the editor, thus when you try to access that reference in code, it causes this error.
+This is a very common error in Unity and is caused for many reasons. Many times it's caused because references to other objects were simply forgot to be assigned in the editor, thus when you try to access that reference in code, it causes this error.
 
 However, I am specifically calling this error out because the original code I wrote for the tutorial has a race condition that some people may run into, others may not. In the `Awake` function of the `GhostBehavior.cs` script, we disable the behavior using `enabled = false`. This triggers the `OnDisable` events to occur which may reference other objects. Depending on the order in which the scripts get executed, some of these references may not have been assigned yet, thus causing the error. The line of code `enabled = false` is not needed and should be removed to prevent this race condition.
