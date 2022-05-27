@@ -10,6 +10,7 @@
 - [The pellets are not disappearing when eaten](#the-pellets-are-not-disappearing-when-eaten)
 - [How do I add scoring and lives?](#how-do-i-add-scoring-and-lives)
 - [How do I install the '2D Tilemap Extras' package?](#how-do-i-install-the-2d-tilemap-extras-package)
+- [Error: NullReferenceException](#error-nullreferenceexception)
 
 ---
 
@@ -52,3 +53,11 @@ Manual method:
 1. Open the file `Packages/manifest.json` in a text/code editor
 2. Add a new entry `"com.unity.2d.tilemap.extras": "2.2.0",` alongside the other packages
 3. The package should be automatically installed the next time you open the Unity editor
+
+---
+
+### Error: NullReferenceException
+
+This is a very common error in Unity and is caused for many reasons. Most of time it's caused because you may have simply forgotten to assign a reference to something in the editor, thus when you try to access that reference in code, it causes this error.
+
+However, I am specifically calling this error out because the original code I wrote for the tutorial has a race condition that some people may run into, others may not. In the `Awake` function of the `GhostBehavior.cs` script, we disable the behavior using `enabled = false`. This triggers the `OnDisable` events to occur which may reference other objects. Depending on the order in which the scripts get executed, some of these references may not have been assigned yet, thus causing the error. The line of code `enabled = false` is not needed and should be removed to prevent this race condition.
