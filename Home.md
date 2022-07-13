@@ -10,6 +10,7 @@
 - [The pellets are not disappearing when eaten](#the-pellets-are-not-disappearing-when-eaten)
 - [How do I add scoring and lives?](#how-do-i-add-scoring-and-lives)
 - [How do I install the '2D Tilemap Extras' package?](#how-do-i-install-the-2d-tilemap-extras-package)
+- [Should I use sorting layers or z-position?](#should-i-use-sorting-layers-or-z-position)
 - [Error: NullReferenceException](#error-nullreferenceexception)
 
 ---
@@ -53,6 +54,20 @@ Manual method:
 1. Open the file `Packages/manifest.json` in a text/code editor
 2. Add a new entry `"com.unity.2d.tilemap.extras": "2.2.0",` alongside the other packages
 3. The package should be automatically installed the next time you open the Unity editor
+
+---
+
+### Should I use sorting layers or z-position?
+
+In any game, objects are rendered in a particular order. We usually want objects farthest from the camera, such as the background, to be rendered first, thus all other objects are rendered on top of it. There are 3 common ways to change the render order of objects, with the following priority:
+
+1. Sorting Layer
+2. Order in Layer
+3. Distance to Camera (Z transform)
+
+The "Sorting Layer" and "Order in Layer" are properties available on the `SpriteRenderer` component.
+
+I've mistakenly used the z-transform to set the render order in some of my tutorials (including Pacman) simply because I am more accustomed to 3d workflows that don't use sprite renderers. As listed above, it's better practice to use "Sorting Layer" and "Order in Layer" if available.
 
 ---
 
