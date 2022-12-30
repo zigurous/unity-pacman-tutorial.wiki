@@ -75,6 +75,6 @@ I've mistakenly used the z-transform to set the render order in some of my tutor
 
 This is a very common error in Unity and is caused for many reasons. Many times it's caused because references to other objects were simply forgot to be assigned in the editor, thus when you try to access that reference in code, it causes this error.
 
-However, there is a specific race condition in the original tutorial code that also causes this error. A race condition occurs when the outcome of something depends on the order in which the code is executed. When I wrote the original code, the script execution order worked in my favor so I didn't notice the problem, but others might.
+However, there is a specific race condition in the original tutorial code that also causes this error. A race condition occurs when the outcome of something depends on the order in which the code is executed. When I wrote the original code, the script execution order worked in my favor so I didn't notice the problem, but others might run into this problem.
 
 In the `Awake` function of the `GhostBehavior.cs` script, we disable the behavior using `enabled = false`. This triggers the `OnDisable` events to occur which may reference other objects. Depending on the order in which the scripts get executed, some of these references may not have been assigned yet, thus causing the error. The line of code `enabled = false` is not needed and should be removed to prevent this race condition.
